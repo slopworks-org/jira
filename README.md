@@ -43,12 +43,9 @@ adds description, comments, attachments and subtasks.
 
 ```sh
 bun install       # also installs the pre-commit hook
-bun run check     # typecheck, lint, format, unused code, REUSE, tests
+bun run check     # typecheck, lint, format, unused code, tests
 bun run build
 ```
-
-`bun run check` runs `reuse lint` through `uvx`, so it needs
-[uv](https://docs.astral.sh/uv/).
 
 ## License
 
