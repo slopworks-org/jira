@@ -2,9 +2,9 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# The `bun run check` gate minus REUSE (reuse.yml runs that on its own), plus
-# the publish build, defined once and called by both CI (pull requests) and
-# Release (version tags), so nothing reaches npm that a PR would have failed.
+# The `bun run check` gate plus the publish build, defined once and called by both
+# CI (pull requests and pushes to main) and Release (version tags), so nothing
+# reaches npm that a PR would have failed.
 #
 # Called with a local path, so a PR is gated by its own version of this file.
 name: Check
@@ -32,9 +32,9 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      # The same steps as `bun run check` and the lefthook pre-commit hook, so a
-      # commit made with `LEFTHOOK=0` cannot reach main unchecked. One step per
-      # tool keeps the failing one visible in the run summary.
+      # The same steps as `bun run check`, so a commit made with `LEFTHOOK=0`
+      # cannot reach main unchecked. One step per tool keeps the failing one
+      # visible in the run summary.
       - name: Type check
         run: bun run typecheck
 

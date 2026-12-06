@@ -1,8 +1,26 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "node"],
   "categories": {
     "correctness": "error",
     "suspicious": "error"
   },
+  "overrides": [
+    {
+      "files": ["index.ts", "src/**/*.ts"],
+      "excludeFiles": ["src/**/*.test.ts"],
+      "rules": {
+        "import/no-nodejs-modules": "error",
+        "node/no-process-env": "error",
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": ["bun", "bun:*"]
+          }
+        ],
+        "no-restricted-globals": ["error", "Bun", "process"]
+      }
+    }
+  ],
   "ignorePatterns": ["node_modules", "dist"]
 }

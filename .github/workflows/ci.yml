@@ -2,11 +2,13 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# Everything a pull request runs. Publishing to npm lives in release.yml, which
-# pull requests don't trigger at all.
+# Everything a pull request or push to main runs. Publishing to npm lives in
+# release.yml, which pull requests don't trigger at all.
 name: CI
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
 
