@@ -22,16 +22,16 @@ No dependencies.
 ## Usage
 
 ```ts
-import { JiraClient } from '@slopworks/jira';
+import { JiraClient } from "@slopworks/jira";
 
 const jira = new JiraClient();
-const session = await jira.login('https://jira.example.com', 'alice', 'secret');
+const session = await jira.login("https://jira.example.com", "alice", "secret");
 
-const issue = await jira.getIssue(session, 'PROJ-123');
+const issue = await jira.getIssue(session, "PROJ-123");
 console.log(issue?.summary, issue?.status, issue?.parent?.key);
 
 // ...or any other endpoint, with the cookie applied
-const me = await jira.getJson(session, '/rest/api/2/myself');
+const me = await jira.getJson(session, "/rest/api/2/myself");
 ```
 
 `getIssue` returns `null` when the issue is missing or the request fails, and
