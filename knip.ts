@@ -16,6 +16,8 @@ const config: KnipConfig = {
     "src/**/*.test.ts",
   ],
   project: ["*.ts", "src/**/*.ts"],
+  // `bun fmt` is a built-in Bun 1.4 subcommand not yet in knip's Bun command list.
+  ignoreBinaries: ["fmt"],
 };
 
 export default config;
